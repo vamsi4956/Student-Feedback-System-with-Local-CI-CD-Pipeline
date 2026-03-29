@@ -1,0 +1,210 @@
+/* ========================================
+   Student Feedback System - Aesthetic Redesign
+   ======================================== */
+
+:root {
+    /* New Aesthetic Palette */
+    --bg-gradient: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%); /* Sunset Bliss */
+    /* Alternative Palette (Modern Minimalist): */
+    --primary: #4e73df;
+    --secondary: #224abe;
+    --accent: #f8f9fc;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --card-bg: #ffffff;
+    --input-bg: #f7fafc;
+    --success: #38a169;
+    --error: #e53e3e;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    /* Soft, Modern Gradient */
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); 
+    /* If you want the bold look back, use: background: var(--bg-gradient); */
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* --- Layout --- */
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* --- Header --- */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    color: #2d3436;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 1.1rem;
+}
+
+/* --- Cards --- */
+.card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 30px;
+    /* Soft "Floating" Shadow */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.card h2 {
+    font-size: 1.4rem;
+    color: #1a202c;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card h2::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #edf2f7;
+}
+
+/* --- Flash Alerts --- */
+.alert {
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    border: none;
+}
+
+.alert-success {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.alert-error {
+    background: #fed7d7;
+    color: #822727;
+}
+
+/* --- Form --- */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #4a5568;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #edf2f7;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: var(--input-bg);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(78, 115, 223, 0.1);
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background: #2d3436; /* Sleek Dark Button */
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Feedback List --- */
+.feedback-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.feedback-item {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.feedback-item:hover {
+    border-color: var(--primary);
+    background: #fcfdff;
+    transform: translateY(-2px);
+}
+
+.feedback-name {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.feedback-date {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.feedback-text {
+    color: #4a5568;
+    margin-top: 10px;
+}
+
+/* --- Footer --- */
+footer {
+    padding: 40px 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+    header h1 { font-size: 1.8rem; }
+    .card { padding: 25px; }
+}
